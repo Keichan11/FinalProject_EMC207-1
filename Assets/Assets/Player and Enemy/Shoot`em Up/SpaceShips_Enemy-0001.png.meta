@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: db54a3ceb5cf57143b40d7a4ca7f6ccd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -435071744608307530
+    second: SpaceShips_Enemy-0001_0
+  - first:
+      213: -4411267857040652313
+    second: SpaceShips_Enemy-0001_1
+  - first:
+      213: 7251630685031333018
+    second: SpaceShips_Enemy-0001_2
+  - first:
+      213: 7386341010586039064
+    second: SpaceShips_Enemy-0001_3
+  - first:
+      213: 8826175342665060719
+    second: SpaceShips_Enemy-0001_4
+  - first:
+      213: 8809773579143497379
+    second: SpaceShips_Enemy-0001_5
+  - first:
+      213: 7593325671550212444
+    second: SpaceShips_Enemy-0001_6
+  - first:
+      213: -6504812897266259342
+    second: SpaceShips_Enemy-0001_7
+  - first:
+      213: -8284625955336587803
+    second: SpaceShips_Enemy-0001_8
+  - first:
+      213: 6680914448697041539
+    second: SpaceShips_Enemy-0001_9
+  - first:
+      213: -8362353899095279416
+    second: SpaceShips_Enemy-0001_10
+  - first:
+      213: -1002918156871804508
+    second: SpaceShips_Enemy-0001_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SpaceShips_Enemy-0001_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 191
+        width: 49
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b6ffcaad8056f9f0800000000000000
+      internalID: -435071744608307530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceShips_Enemy-0001_1
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 202
+        width: 47
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e74ef3814708c2c0800000000000000
+      internalID: -4411267857040652313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceShips_Enemy-0001_2
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 210
+        width: 34
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9c7d9fefa7f2a460800000000000000
+      internalID: 7251630685031333018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceShips_Enemy-0001_3
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 211
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81371edb30e818660800000000000000
+      internalID: 7386341010586039064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceShips_Enemy-0001_4
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 102
+        width: 49
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f61dcd806bfdc7a70800000000000000
+      internalID: 8826175342665060719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceShips_Enemy-0001_5
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 113
+        width: 47
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a64870e46a924a70800000000000000
+      internalID: 8809773579143497379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceShips_Enemy-0001_6
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 121
+        width: 34
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c59da949779e06960800000000000000
+      internalID: 7593325671550212444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceShips_Enemy-0001_7
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 122
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27aa01842234ab5a0800000000000000
+      internalID: -6504812897266259342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceShips_Enemy-0001_8
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 15
+        width: 49
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e57e236698170d80800000000000000
+      internalID: -8284625955336587803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceShips_Enemy-0001_9
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 26
+        width: 47
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 382ac594b4067bc50800000000000000
+      internalID: 6680914448697041539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceShips_Enemy-0001_10
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 34
+        width: 34
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8b2563f63f2fb80800000000000000
+      internalID: -8362353899095279416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpaceShips_Enemy-0001_11
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 35
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a9ddd0004be412f0800000000000000
+      internalID: -1002918156871804508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SpaceShips_Enemy-0001_0: -435071744608307530
+      SpaceShips_Enemy-0001_1: -4411267857040652313
+      SpaceShips_Enemy-0001_10: -8362353899095279416
+      SpaceShips_Enemy-0001_11: -1002918156871804508
+      SpaceShips_Enemy-0001_2: 7251630685031333018
+      SpaceShips_Enemy-0001_3: 7386341010586039064
+      SpaceShips_Enemy-0001_4: 8826175342665060719
+      SpaceShips_Enemy-0001_5: 8809773579143497379
+      SpaceShips_Enemy-0001_6: 7593325671550212444
+      SpaceShips_Enemy-0001_7: -6504812897266259342
+      SpaceShips_Enemy-0001_8: -8284625955336587803
+      SpaceShips_Enemy-0001_9: 6680914448697041539
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

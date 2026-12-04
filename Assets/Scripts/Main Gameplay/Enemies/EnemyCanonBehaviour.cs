@@ -1,153 +1,181 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyCanonBehaviour : MonoBehaviour
+public class CannonHazard : MonoBehaviour
 {
-    public enum DirectionMode
+    [Header("Targets")]
+    [Tooltip("Spots the cannon can fire at. Leave empty to use every child object (except the muzzle flash).")]
+    [SerializeField] private Transform[] targets;
+
+    [Header("Timing")]
+    [Tooltip("Random time between shots, picked between these two values.")]
+    [SerializeField] private float minInterval = 2f;
+    [SerializeField] private float maxInterval = 5f;
+    [Tooltip("How long the ground circle shows before the fireball launches.")]
+    [SerializeField] private float warningTime = 1f;
+
+    [Header("Fireball & Explosion")]
+    [Tooltip("Visual only. Any colliders on it are switched off by the script.")]
+    [SerializeField] private GameObject fireballPrefab;
+    [SerializeField] private float fireballSpeed = 8f;
+    [Tooltip("Spawned where the fireball lands. This is what damages the player.")]
+    [SerializeField] private GameObject explosionPrefab;
+    [Tooltip("Small circle spawned on the ground at the target. Removed when the explosion happens.")]
+    [SerializeField] private GameObject indicatorPrefab;
+
+    [Header("Muzzle Flash")]
+    [Tooltip("A hidden child object that only shows at the moment of firing.")]
+    [SerializeField] private GameObject muzzleFlash;
+    [SerializeField] private float muzzleFlashDuration = 0.1f;
+    [Tooltip("ON: the flash rotates to point at the target. OFF: it stays as placed.")]
+    [SerializeField] private bool aimMuzzleFlash = true;
+
+    // Indicators and fireballs currently on screen, so they can be cleaned up if the cannon is turned off
+    private readonly List<GameObject> activeObjects = new List<GameObject>();
+
+    // ------------------------------------------------------------------ setup
+
+    private void Awake()
     {
-        AngleDegrees,   // 0 = Right, 90 = Up, 180 = Left, 270 = Down
-        CustomVector,   // Custom X/Y direction in Inspector
-        SpawnerRight    // Uses the spawner Transform's local right (X) axis
+        if (muzzleFlash != null) muzzleFlash.SetActive(false);
+
+        if (targets == null || targets.Length == 0)
+            targets = FindChildTargets();
+
+        if (targets.Length == 0)
+            Debug.LogWarning("CannonHazard: no targets. Add child objects or fill the Targets array.", this);
     }
-
-    [Serializable]
-    public struct BulletSpawnerConfig
-    {
-        public string label;
-        public Transform spawnerPoint;
-        public DirectionMode directionMode;
-
-        [Tooltip("Used when Direction Mode is AngleDegrees")]
-        public float angleDegrees;
-
-        [Tooltip("Used when Direction Mode is CustomVector")]
-        public Vector2 customDirection;
-
-        public Vector2 GetShootDirection()
-        {
-            if (spawnerPoint == null)
-                return Vector2.right;
-
-            switch (directionMode)
-            {
-                case DirectionMode.CustomVector:
-                    return customDirection.sqrMagnitude > 0.0001f
-                        ? customDirection.normalized
-                        : Vector2.right;
-
-                case DirectionMode.SpawnerRight:
-                    return ((Vector2)spawnerPoint.right).normalized;
-
-                case DirectionMode.AngleDegrees:
-                default:
-                    float rad = angleDegrees * Mathf.Deg2Rad;
-                    return new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)).normalized;
-            }
-        }
-    }
-
-    [Header("Bullet & Spawners")]
-    [SerializeField] private GameObject bulletPrefab;
-    [SerializeField] private float bulletSpeed = 10f;
-    [SerializeField] private List<BulletSpawnerConfig> bulletSpawners = new List<BulletSpawnerConfig>();
-
-    [Header("Detection Zone (Separate Square)")]
-    [Tooltip("Separate square GameObject representing the trigger space")]
-    [SerializeField] private BoxCollider2D detectionSquare;
-    [SerializeField] private string playerTag = "Player";
-
-    [Header("Firing Routine (in seconds)")]
-    [SerializeField] private float pauseBetweenShots = 0.5f;
-    [SerializeField] private float loopCooldown = 0.5f;
-
-    private Coroutine fireRoutine;
 
     private void OnEnable()
     {
-        fireRoutine = StartCoroutine(CanonRoutine());
+        StartCoroutine(FireLoop());
     }
 
     private void OnDisable()
     {
-        if (fireRoutine != null)
+        // Coroutines stop on their own. Remove anything they left behind so nothing hangs frozen in the room.
+        foreach (GameObject obj in activeObjects)
         {
-            StopCoroutine(fireRoutine);
-            fireRoutine = null;
+            if (obj != null) Destroy(obj);
+        }
+        activeObjects.Clear();
+
+        if (muzzleFlash != null) muzzleFlash.SetActive(false);
+    }
+
+    // Every direct child except the muzzle flash
+    private Transform[] FindChildTargets()
+    {
+        List<Transform> found = new List<Transform>();
+        foreach (Transform child in transform)
+        {
+            if (muzzleFlash != null && child == muzzleFlash.transform) continue;
+            found.Add(child);
+        }
+        return found.ToArray();
+    }
+
+    // ------------------------------------------------------------------- loop
+
+    private IEnumerator FireLoop()
+    {
+        while (targets.Length > 0)
+        {
+            yield return new WaitForSeconds(Random.Range(minInterval, maxInterval));
+
+            Transform target = targets[Random.Range(0, targets.Length)];
+            if (target != null)
+                StartCoroutine(ShotRoutine(target.position));
         }
     }
 
-    private IEnumerator CanonRoutine()
+    // One full shot: warning circle, launch, flight, explosion
+    private IEnumerator ShotRoutine(Vector2 targetPos)
     {
-        while (true)
+        float z = transform.position.z;
+
+        // 1) Warning circle on the ground
+        GameObject indicator = null;
+        if (indicatorPrefab != null)
         {
-            if (IsPlayerInSquare())
+            indicator = Instantiate(indicatorPrefab, new Vector3(targetPos.x, targetPos.y, z), Quaternion.identity);
+            activeObjects.Add(indicator);
+        }
+
+        yield return new WaitForSeconds(warningTime);
+
+        // 2) Fire: muzzle flash and fireball
+        Vector2 origin = transform.position;
+        Quaternion aim = FacingRotation(targetPos - origin);
+
+        StartCoroutine(MuzzleFlashRoutine(aim));
+
+        if (fireballPrefab != null)
+        {
+            GameObject fireball = Instantiate(fireballPrefab, transform.position, aim);
+            activeObjects.Add(fireball);
+
+            // The player must never collide with the fireball itself
+            foreach (Collider2D col in fireball.GetComponentsInChildren<Collider2D>())
+                col.enabled = false;
+
+            // Fly in a straight line until it reaches the target
+            while (fireball != null && (Vector2)fireball.transform.position != targetPos)
             {
-                // Shot 1
-                FireAllSpawners();
-
-                // Pause
-                yield return new WaitForSeconds(pauseBetweenShots);
-
-                // Shot 2 (if still inside before firing second shot)
-                if (IsPlayerInSquare())
-                {
-                    FireAllSpawners();
-                }
-
-                // Pause before repeating the cycle while player remains inside
-                yield return new WaitForSeconds(loopCooldown);
-            }
-            else
-            {
-                // Check again next frame without busy-waiting
+                Vector2 next = Vector2.MoveTowards(fireball.transform.position, targetPos, fireballSpeed * Time.deltaTime);
+                fireball.transform.position = new Vector3(next.x, next.y, z);
                 yield return null;
             }
-        }
-    }
 
-    private bool IsPlayerInSquare()
-    {
-        if (detectionSquare == null)
-            return false;
-
-        Bounds bounds = detectionSquare.bounds;
-        Collider2D[] hits = Physics2D.OverlapBoxAll(bounds.center, bounds.size, 0f);
-
-        for (int i = 0; i < hits.Length; i++)
-        {
-            if (hits[i] != null && hits[i].CompareTag(playerTag))
-            {
-                return true;
-            }
+            if (fireball != null) Destroy(fireball);
+            activeObjects.Remove(fireball);
         }
 
-        return false;
+        // 3) Explosion at the target, and the warning circle goes away
+        if (explosionPrefab != null)
+            Instantiate(explosionPrefab, new Vector3(targetPos.x, targetPos.y, z), Quaternion.identity);
+
+        if (indicator != null) Destroy(indicator);
+        activeObjects.Remove(indicator);
     }
 
-    private void FireAllSpawners()
+    private IEnumerator MuzzleFlashRoutine(Quaternion aim)
     {
-        if (bulletPrefab == null)
-            return;
+        if (muzzleFlash == null) yield break;
 
-        for (int i = 0; i < bulletSpawners.Count; i++)
+        if (aimMuzzleFlash) muzzleFlash.transform.rotation = aim;
+        muzzleFlash.SetActive(true);
+        yield return new WaitForSeconds(muzzleFlashDuration);
+        muzzleFlash.SetActive(false);
+    }
+
+    // Rotation around Z only, with the object's "up" pointing along dir
+    private static Quaternion FacingRotation(Vector2 dir)
+    {
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f;
+        return Quaternion.Euler(0f, 0f, angle);
+    }
+
+    // ----------------------------------------------------------------- gizmos
+
+    private void OnDrawGizmosSelected()
+    {
+        // Cannon (yellow)
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, 0.3f);
+
+        // Targets (red) with a line from the cannon (orange)
+        Transform[] list = (targets != null && targets.Length > 0) ? targets : FindChildTargets();
+        foreach (Transform t in list)
         {
-            BulletSpawnerConfig spawner = bulletSpawners[i];
-            if (spawner.spawnerPoint == null)
-                continue;
+            if (t == null) continue;
 
-            Vector2 dir = spawner.GetShootDirection();
-            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-            Quaternion rot = Quaternion.Euler(0f, 0f, angle);
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(t.position, 0.4f);
 
-            GameObject bullet = Instantiate(bulletPrefab, spawner.spawnerPoint.position, rot);
-
-            Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
-            if (rb != null)
-            {
-                rb.linearVelocity = dir * bulletSpeed; // Unity 6+; use rb.velocity in older Unity versions
-            }
+            Gizmos.color = new Color(1f, 0.5f, 0f, 0.5f);
+            Gizmos.DrawLine(transform.position, t.position);
         }
     }
 }

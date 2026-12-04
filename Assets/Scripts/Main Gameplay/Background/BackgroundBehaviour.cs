@@ -4,7 +4,6 @@ public class BackgroundBehaviour : MonoBehaviour
 {
     [SerializeField] private float PlaybackSpeed = 0.5f;
     private Animator animator;
-    
 
     private void Awake()
     {

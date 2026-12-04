@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent))]
-public class LaserShipEnemy : MonoBehaviour
+public class LaserFleetBehaviour : MonoBehaviour
 {
     private enum State
     {
@@ -11,7 +11,7 @@ public class LaserShipEnemy : MonoBehaviour
         FireAndShield
     }
 
-    [Header("Target & Movement (Up = Front)")]
+    [Header("Target & Movement")]
     [SerializeField] private Transform player;
     [SerializeField] private Transform muzzlePoint;
     [SerializeField] private Transform[] patrolPoints;
@@ -22,7 +22,7 @@ public class LaserShipEnemy : MonoBehaviour
     [Header("Detection & Combat Ranges")]
     [SerializeField] private float attackRadius = 9f;
     [SerializeField] private float minimumDistance = 2.5f;
-    [SerializeField] private float baseVisionAngle = 55f; // half-angle in degrees (cone = 2x this)
+    [SerializeField] private float baseVisionAngle = 55f; // half angle in degrees (cone = 2x this)
     [SerializeField] private float chargingConeMultiplier = 2f;
 
     [Header("Charging State")]
@@ -45,8 +45,8 @@ public class LaserShipEnemy : MonoBehaviour
 
     [Header("Laser Visuals & Damage")]
     [SerializeField] private float fixedLaserLength = 25f;
-    [SerializeField] private LineRenderer laserLine; // direct child of LaserShip
-    [SerializeField] private GameObject muzzleFlashObject; // direct child of LaserShip
+    [SerializeField] private LineRenderer laserLine; // direct child of Laser Fleet
+    [SerializeField] private GameObject muzzleFlashObject; // direct child of Laser Fleet
     [SerializeField] private int laserDamagePerSecond = 25;
     [SerializeField] private float damageTickInterval = 0.25f;
 

@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class BossTriggers : MonoBehaviour
+public class BossTriggers : MonoBehaviour // For all things about the Bossfight
 {
     [Header("Boss & Arena")]
     [SerializeField] private BossBehavior BossObject;

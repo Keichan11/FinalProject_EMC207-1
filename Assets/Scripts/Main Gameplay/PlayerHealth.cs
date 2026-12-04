@@ -1,5 +1,8 @@
+using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -10,6 +13,7 @@ public class PlayerHealth : MonoBehaviour
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI healthText;
     [SerializeField] private string format = "HP: {0}%";
+    [SerializeField] private GameObject RetryScreen;
 
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
@@ -53,6 +57,21 @@ public class PlayerHealth : MonoBehaviour
 
     private void OnDeath()
     {
-        gameObject.SetActive(false); // Might change to destroy w/ Animations
+        gameObject.transform.GetChild(0).gameObject.SetActive(false);
+        gameObject.transform.GetChild(1).gameObject.SetActive(true);
+        StartCoroutine(DeathAnim());
+    }
+
+    private IEnumerator DeathAnim()
+    {
+        yield return new WaitForSeconds(0.4f);
+        Time.timeScale = 0f;
+        RetryScreen.SetActive(true);
+    }
+
+    public void Retry()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

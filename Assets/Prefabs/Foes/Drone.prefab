@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2929108881339309320}
   - component: {fileID: 2086053206978080985}
   - component: {fileID: -3224191269984842543}
+  - component: {fileID: -3799564432545886551}
   m_Layer: 0
   m_Name: Drone
   m_TagString: Untagged
@@ -123,34 +124,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 277a2a66271ab444a9d0b3d7942de8a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  state: 0
-  player: {fileID: 0}
-  playerHealth: {fileID: 0}
-  contactDamage: 15
-  hitDistance: 0.4
-  knockbackSpeed: 2.8
-  knockbackDuration: 0.2
-  patrolPoints: []
-  loopPatrol: 1
-  randomPatrolRadius: 4
-  patrolSpeed: 2
-  waypointReachDistance: 0.1
-  wallsLayer:
+  State: 0
+  Player: {fileID: 0}
+  PlayerHealth: {fileID: 0}
+  ContactDamage: 10
+  HitDistance: 0.8
+  KnockbackSpeed: 2
+  KnockbackDuration: 0.2
+  PatrolPoints: []
+  LoopPatrol: 1
+  RandomPatrolRadius: 5
+  PatrolSpeed: 2
+  WaypointReachDistance: 0.35
+  WallsLayer:
     serializedVersion: 2
     m_Bits: 8
-  visionRadius: 2.2
-  visionAngle: 90
-  facingDirection: {x: 0.99227786, y: 0.12403473}
-  alertFreezeTime: 0.5
-  alertSpeed: 2.4
-  alertSearchTime: 4
-  lookSweepAngle: 90
-  lookSweepSpeed: 2
-  timeSeenToAttack: 2
-  attackSpeed: 3
-  attackVisionMultiplier: 2
-  lostSightTime: 4
-  attackLookTime: 4
+  VisionRadius: 3.47
+  VisionAngle: 90
+  FacingDirection: {x: 0, y: 1}
+  AlertFreezeTime: 1
+  AlertSpeed: 3
+  AlertSearchTime: 4
+  LookSweepAngle: 45
+  LookSweepSpeed: 3
+  TimeSeenToAttack: 1.25
+  AttackSpeed: 3
+  AttackVisionMultiplier: 2
+  LostSightTime: 4
+  AttackLookTime: 1
 --- !u!114 &2929108881339309320
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,8 +199,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 14
-  explosionPrefab: {fileID: 8695525317404993813, guid: 0b7563c072929994c8fbba232b669dfe, type: 3}
-  explosionScale: 0.6
+  explosionPrefab: {fileID: 8695525317404993813, guid: e178a54ce579ee44bb7cda16a51ac6b0, type: 3}
+  explosionScale: 0.2
+--- !u!114 &-3799564432545886551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3284355028096215149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7254f81d903b1774e921307d4c47b41d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  healthOrbPrefab: {fileID: 3927733340149128578, guid: 00e38ebb6857a9046accd0bda5b1d5ec, type: 3}
+  dropChanceDenominator: 10
 --- !u!1 &8794012252425112153
 GameObject:
   m_ObjectHideFlags: 0

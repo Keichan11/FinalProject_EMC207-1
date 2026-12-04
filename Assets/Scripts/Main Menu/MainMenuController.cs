@@ -8,7 +8,7 @@ public class MainMenuController : MonoBehaviour
 {
     [Header("Menu UI Panels")]
     [SerializeField] private GameObject TitleScreenPanel; // title screen panel reference
-    [SerializeField] private GameObject StartGameScreenPanel; // start game screen panel reference 
+    [SerializeField] private GameObject StartGameScreenPanel; // start game screen panel reference
 
     [Header("Buttons")]
     [SerializeField] private Button StartGameButton; // start game button reference
@@ -18,7 +18,7 @@ public class MainMenuController : MonoBehaviour
 
     private bool isLoadingScene = false; // bool indication if scene is currently loading
 
-    void Awake()
+    private void Awake()
     {
         if (StartGameButton != null)
         {
@@ -26,14 +26,14 @@ public class MainMenuController : MonoBehaviour
         }
     }
 
-    void Start()
+    private void Start()
     {
         Time.timeScale = 1f;
         isLoadingScene = false;
         ShowTitleScreen();
     }
 
-    void OnDestroy()
+    private void OnDestroy()
     {
         if (StartGameButton != null)
         {
@@ -41,9 +41,10 @@ public class MainMenuController : MonoBehaviour
         }
     }
 
-    void Update()
+    private void Update()
     {
         PressSpace();
+        PressEscape();
     }
 
     private void PressSpace()
@@ -56,6 +57,18 @@ public class MainMenuController : MonoBehaviour
             {
                 ShowStartGameScreen();
             }
+        }
+    }
+
+    private void PressEscape()
+    {
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
     }
 

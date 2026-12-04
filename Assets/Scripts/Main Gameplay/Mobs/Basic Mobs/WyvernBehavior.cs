@@ -2,12 +2,12 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent), typeof(Rigidbody2D))]
-public class Mob2Shooter : MonoBehaviour
+public class WyvernBehavior : MonoBehaviour
 {
     private enum State
     { Patrol, Attack }
 
-    [Header("State (debug)")]
+    [Header("State (debug pruposes)")]
     [SerializeField] private State state = State.Patrol;
 
     [Header("Target")]
@@ -33,9 +33,9 @@ public class Mob2Shooter : MonoBehaviour
     [SerializeField] private float attackRadius = 7f;
     [SerializeField] private float attackVisionMultiplier = 2f;
     [SerializeField] private float attackSpeed = 4f;
-    [Tooltip("Inside this distance the mob stops moving and fires a bigger burst (focused attack). Roughly the sum of both collider radii plus a little extra.")]
+    [Tooltip("Inside this distance the ship stops moving and fires a bigger burst (like a focused attack)")]
     [SerializeField] private float minDistance = 1.5f;
-    [Tooltip("Seconds outside the attack circle before giving up and returning to patrol.")]
+
     [SerializeField] private float outOfRangeTime = 3f;
 
     [Header("Shooting")]
@@ -46,9 +46,8 @@ public class Mob2Shooter : MonoBehaviour
     [SerializeField] private float focusedBurstMultiplier = 2f;
     [SerializeField] private float shotDelay = 0.15f;   // between bullets in a burst
     [SerializeField] private float burstDelay = 1.2f;   // between bursts
-    [Tooltip("How far in front of the mob bullets spawn (put it just past the mob's collider).")]
+    [Tooltip("How far in front of the mob bullets spawn.")]
     [SerializeField] private float muzzleDistance = 0.6f;
-    [Tooltip("Bullets spawn from. Leave empty to use Muzzle Distance in front of the mob.")]
     [SerializeField] private Transform[] muzzles;
 
     private const float FocusTolerance = 0.15f; // the agent stops about at minDistance, not exactly
@@ -58,10 +57,10 @@ public class Mob2Shooter : MonoBehaviour
     private int patrolIndex;
     private int patrolDir = 1;
     private float rotX, rotY;
-    private float lostTimer;     // time spent outside the attack circle
-    private float shootTimer;    // countdown to the next bullet
-    private int shotsLeft;       // bullets remaining in the current burst
-    private bool aimAtPlayer;    // true when this frame's facing is steered toward the player
+    private float lostTimer;
+    private float shootTimer;
+    private int shotsLeft;
+    private bool aimAtPlayer;
 
     // ------------------------------------------------------------------ setup
 
@@ -72,7 +71,7 @@ public class Mob2Shooter : MonoBehaviour
         agent.updateUpAxis = false;
 
         rb = GetComponent<Rigidbody2D>();
-        rb.bodyType = RigidbodyType2D.Kinematic; // stays kinematic forever: nothing can push it
+        rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
         rb.linearDamping = 0f;
         rb.freezeRotation = true;
@@ -205,7 +204,7 @@ public class Mob2Shooter : MonoBehaviour
         bool inCircle = dist <= attackRadius;
         bool sees = CanSee(visionRadius * attackVisionMultiplier);
 
-        // 1) Too far: walk closer. Give up after a while.
+        // Too far: walk closer. Give up after a while.
         if (!inCircle)
         {
             lostTimer += Time.deltaTime;
@@ -217,7 +216,7 @@ public class Mob2Shooter : MonoBehaviour
 
         lostTimer = 0f;
 
-        // 2) In range and in the cone: shoot.
+        // In range and in the cone: shoot.
         if (sees)
         {
             bool focused = dist <= minDistance + FocusTolerance;
@@ -231,12 +230,12 @@ public class Mob2Shooter : MonoBehaviour
             FaceToward(toPlayer);
             UpdateShooting(focused);
         }
-        // 3) In range but a wall blocks the view: repath around it.
+        // In range but a wall blocks the view: repath around it.
         else if (WallBetweenPlayer())
         {
             SetDestination(player.position);
         }
-        // 4) In range, nothing blocking, just not facing them: rotate.
+        // In range, nothing blocking, just not facing them: rotate.
         else
         {
             agent.ResetPath();
@@ -264,7 +263,6 @@ public class Mob2Shooter : MonoBehaviour
     {
         if (bulletPrefab == null) return;
 
-        // No muzzles assigned: fire from in front of the mob along its facing direction
         if (muzzles == null || muzzles.Length == 0)
         {
             Vector2 dir = facingDirection.normalized;
@@ -286,7 +284,7 @@ public class Mob2Shooter : MonoBehaviour
         if (Physics2D.Linecast(origin, spawn, wallsLayer))
             spawn = origin;
 
-        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f; // bullet's "up" points along the shot
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f;
         LaserBullet bullet = Instantiate(bulletPrefab, new Vector3(spawn.x, spawn.y, transform.position.z), Quaternion.Euler(0f, 0f, angle));
         bullet.Launch(bulletSpeed);
     }

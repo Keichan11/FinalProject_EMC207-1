@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.55, y: -0.34, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.48735, z: 0.48735}
+  m_LocalScale: {x: 0.30454, y: 0.30454, z: 0.30454}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8071419498138395374}
@@ -110,16 +110,16 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.076746374, y: 0.09651866}
-      - {x: -0.08967233, y: 0.21898744}
-      - {x: -0.1836473, y: 0.21822576}
-      - {x: -0.25695473, y: 0.07453634}
-      - {x: -0.2609096, y: -0.07426497}
-      - {x: -0.16621715, y: -0.22656806}
-      - {x: -0.07111591, y: -0.23025721}
-      - {x: 0.08069721, y: -0.089627594}
-      - {x: 0.2223489, y: -0.043385364}
-      - {x: 0.22251357, y: 0.05131737}
+    - - {x: 0.18343034, y: 0.43323928}
+      - {x: -0.28970432, y: 0.8390869}
+      - {x: -0.5470389, y: 0.62162375}
+      - {x: -0.87705404, y: 0.29790542}
+      - {x: -0.8910105, y: -0.32097113}
+      - {x: -0.5429447, y: -0.6633047}
+      - {x: -0.2711479, y: -0.82035166}
+      - {x: 0.22405353, y: -0.35633698}
+      - {x: 0.6824217, y: -0.15340306}
+      - {x: 0.67591894, y: 0.18133819}
   m_UseDelaunayMesh: 1
 --- !u!114 &4875691327788097044
 MonoBehaviour:
@@ -155,6 +155,7 @@ MonoBehaviour:
   currentHealth: 0
   healthText: {fileID: 0}
   format: 'HP: {0}%'
+  RetryScreen: {fileID: 0}
 --- !u!1 &370496700525659687
 GameObject:
   m_ObjectHideFlags: 0
@@ -679,8 +680,8 @@ Transform:
   m_GameObject: {fileID: 6763459892764830436}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0.00000004893, z: 0}
+  m_LocalScale: {x: 2.6492908, y: 2.6492908, z: 2.6492908}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6312323820243794573}

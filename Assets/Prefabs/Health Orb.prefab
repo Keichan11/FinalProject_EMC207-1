@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &8926440159857318657
+--- !u!1 &3927733340149128578
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,42 +8,41 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4151529317570905850}
-  - component: {fileID: 6615080723595345717}
-  - component: {fileID: 161691453907755104}
-  - component: {fileID: 4706773108414754901}
-  - component: {fileID: 7110430621232910467}
-  - component: {fileID: 3493821612343512529}
+  - component: {fileID: 5588728320146106688}
+  - component: {fileID: 6537050942503166954}
+  - component: {fileID: 4469106910523635943}
+  - component: {fileID: 1227350886394628888}
+  - component: {fileID: -5581493248875983735}
   m_Layer: 0
-  m_Name: Player
-  m_TagString: Player
+  m_Name: Health Orb
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4151529317570905850
+--- !u!4 &5588728320146106688
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8926440159857318657}
+  m_GameObject: {fileID: 3927733340149128578}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8, y: 0.23, z: 0}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 1}
+  m_LocalPosition: {x: 27.558, y: -2.143, z: 0}
+  m_LocalScale: {x: 1.6551188, y: 1.6551188, z: 1.6551188}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &6615080723595345717
+--- !u!212 &6537050942503166954
 SpriteRenderer:
   serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8926440159857318657}
+  m_GameObject: {fileID: 3927733340149128578}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -85,8 +84,8 @@ SpriteRenderer:
   m_SortingLayer: 12
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0, g: 0.9622642, b: 0.7332277, a: 1}
+  m_Sprite: {fileID: 3435226260520613578, guid: f22809b390d6f7e4c93b1261f331040d, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -95,40 +94,48 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!50 &161691453907755104
-Rigidbody2D:
-  serializedVersion: 5
+--- !u!95 &4469106910523635943
+Animator:
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8926440159857318657}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 1
-  m_Constraints: 0
---- !u!61 &4706773108414754901
-BoxCollider2D:
+  m_GameObject: {fileID: 3927733340149128578}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d81cf1aede0d0cc43a8e4863a4c1b8fe, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1227350886394628888
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8926440159857318657}
+  m_GameObject: {fileID: 3927733340149128578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 530537d96cdbf0d4d9d91f6b07cb96d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  HealAmount: 10
+--- !u!58 &-5581493248875983735
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3927733340149128578}
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
@@ -152,61 +159,9 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0054402053, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.57565373, y: 1}
-  m_EdgeRadius: 0
---- !u!114 &7110430621232910467
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8926440159857318657}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3011f6a42fbe4324aa450836c2586f9e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  moveSpeed: 2
-  sprintMultiplier: 2
-  rotationSpeed: 12
-  targetCamera: {fileID: 0}
-  leftEdge: -8.84
-  rightEdge: 141.8
-  bottomEdge: -5.04
-  topEdge: 5.04
-  sprintBurstSpeed: 4
-  sprintCruiseSpeed: 3
-  burstDecayRate: 0.5
-  bodyCollider: {fileID: 0}
-  solidCheckRadius: 0.25
-  depenetratePadding: 0.03
---- !u!114 &3493821612343512529
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8926440159857318657}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69d82a0efd0684a428662707d6665deb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  maxHealth: 200
-  currentHealth: 0
-  healthText: {fileID: 0}
-  format: 'HP: {0}%'
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.12

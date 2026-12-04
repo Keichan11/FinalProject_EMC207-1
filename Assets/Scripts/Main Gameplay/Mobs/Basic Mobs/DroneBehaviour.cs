@@ -2,9 +2,9 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent), typeof(Rigidbody2D))]
-public class Mob1Behavior : MonoBehaviour
+public class DroneBehaviour : MonoBehaviour
 {
-    private enum State
+    private enum States
     {
         Patrol,
         AlertFreeze,
@@ -16,53 +16,52 @@ public class Mob1Behavior : MonoBehaviour
         Knockback
     }
 
-    [Header("State (debug)")]
-    [SerializeField] private State state = State.Patrol;
+    [Header("State (for debug only!)")]
+    [SerializeField] private States State = States.Patrol;
 
     [Header("Target & Damage")]
-    [SerializeField] private Transform player;
-    [SerializeField] private PlayerHealth playerHealth;
-    [SerializeField] private int contactDamage = 15;
-    [Tooltip("Center-to-center distance at which the mob counts as touching the player. Roughly the sum of both collider radii.")]
-    [SerializeField] private float hitDistance = 0.8f;
-    [SerializeField] private float knockbackSpeed = 8f;
-    [SerializeField] private float knockbackDuration = 0.2f;
+    [SerializeField] private Transform Player;
+    [SerializeField] private PlayerHealth PlayerHealth;
+    [SerializeField] private int ContactDamage = 15;
+    [SerializeField] private float HitDistance = 0.8f;
+    [SerializeField] private float KnockbackSpeed = 8f;
+    [SerializeField] private float KnockbackDuration = 0.2f;
     private Vector2 knockbackVelocity;
 
     [Header("Patrol")]
-    [SerializeField] private Transform[] patrolPoints;
+    [SerializeField] private Transform[] PatrolPoints;
     [Tooltip("ON: loop back to first point. OFF: walk the points in reverse.")]
-    [SerializeField] private bool loopPatrol = true;
-    [SerializeField] private float randomPatrolRadius = 5f;
-    [SerializeField] private float patrolSpeed = 3.5f;
-    [SerializeField] private float waypointReachDistance = 0.35f;
+    [SerializeField] private bool LoopPatrol = true;
+    [SerializeField] private float RandomPatrolRadius = 5f;
+    [SerializeField] private float PatrolSpeed = 3.5f;
+    [SerializeField] private float WaypointReachDistance = 0.35f;
 
     [Header("Vision")]
-    [SerializeField] private LayerMask wallsLayer;
-    [SerializeField] private float visionRadius = 7f;
-    [SerializeField, Range(1f, 360f)] private float visionAngle = 90f;
-    [SerializeField] private Vector2 facingDirection = Vector2.up;
+    [SerializeField] private LayerMask WallsLayer;
+    [SerializeField] private float VisionRadius = 7f;
+    [SerializeField, Range(1f, 360f)] private float VisionAngle = 90f;
+    [SerializeField] private Vector2 FacingDirection = Vector2.up;
 
     [Header("Alert")]
-    [SerializeField] private float alertFreezeTime = 1f;
-    [SerializeField] private float alertSpeed = 4.2f;
-    [SerializeField] private float alertSearchTime = 4f;   // look-around countdown at last known position
-    [SerializeField] private float lookSweepAngle = 45f;
-    [SerializeField] private float lookSweepSpeed = 3f;
-    [SerializeField] private float timeSeenToAttack = 1.25f;
+    [SerializeField] private float AlertFreezeTime = 1f;
+    [SerializeField] private float AlertSpeed = 4.2f;
+    [SerializeField] private float AlertSearchTime = 4f;
+    [SerializeField] private float LookSweepAngle = 45f;
+    [SerializeField] private float LookSweepSpeed = 3f;
+    [SerializeField] private float TimeSeenToAttack = 1.25f;
 
     [Header("Attack")]
-    [SerializeField] private float attackSpeed = 4.7f;
-    [SerializeField] private float attackVisionMultiplier = 2f;
-    [SerializeField] private float lostSightTime = 2.5f;
-    [SerializeField] private float attackLookTime = 1f;
+    [SerializeField] private float AttackSpeed = 4.7f;
+    [SerializeField] private float AttackVisionMultiplier = 2f;
+    [SerializeField] private float LostSightTime = 2.5f;
+    [SerializeField] private float AttackLookTime = 1f;
 
     private NavMeshAgent agent;
     private Rigidbody2D rb;
     private Vector2 lastKnownPlayerPos;
     private float timer;       // general purpose countdown
-    private float seenTimer;   // how long the player has been seen while alerted
-    private float lostTimer;   // how long the player has been unseen while attacking
+    private float seenTimer;
+    private float lostTimer;
     private float lookBaseAngle;
     private int patrolIndex;
     private int patrolDir = 1;
@@ -86,36 +85,36 @@ public class Mob1Behavior : MonoBehaviour
         rotX = transform.eulerAngles.x;
         rotY = transform.eulerAngles.y;
 
-        if (player == null)
+        if (Player == null)
         {
             GameObject p = GameObject.FindGameObjectWithTag("Player");
-            if (p != null) player = p.transform;
+            if (p != null) Player = p.transform;
         }
-        if (playerHealth == null && player != null)
-            playerHealth = player.GetComponentInParent<PlayerHealth>();
+        if (PlayerHealth == null && Player != null)
+            PlayerHealth = Player.GetComponentInParent<PlayerHealth>();
     }
 
     private void Start() => EnterPatrol(false);
 
     private void Update()
     {
-        switch (state)
+        switch (State)
         {
-            case State.Patrol:
-                if (CanSee(visionRadius)) EnterAlert();
+            case States.Patrol:
+                if (CanSee(VisionRadius)) EnterAlert();
                 else UpdatePatrol();
                 break;
 
-            case State.AlertFreeze:
-            case State.AlertChase:
-            case State.AlertSearch:
-            case State.AlertLook:
+            case States.AlertFreeze:
+            case States.AlertChase:
+            case States.AlertSearch:
+            case States.AlertLook:
                 UpdateAlert();
                 break;
 
-            case State.AttackChase: UpdateAttackChase(); break;
-            case State.AttackLook: UpdateAttackLook(); break;
-            case State.Knockback: UpdateKnockback(); break;
+            case States.AttackChase: UpdateAttackChase(); break;
+            case States.AttackLook: UpdateAttackLook(); break;
+            case States.Knockback: UpdateKnockback(); break;
         }
 
         UpdateFacing();
@@ -125,12 +124,12 @@ public class Mob1Behavior : MonoBehaviour
 
     private void EnterPatrol(bool goToNearestPoint)
     {
-        state = State.Patrol;
-        agent.speed = patrolSpeed;
-        agent.stoppingDistance = waypointReachDistance;
+        State = States.Patrol;
+        agent.speed = PatrolSpeed;
+        agent.stoppingDistance = WaypointReachDistance;
         seenTimer = 0f;
 
-        if (goToNearestPoint && patrolPoints.Length > 0)
+        if (goToNearestPoint && PatrolPoints.Length > 0)
             patrolIndex = FindNearestReachablePoint();
 
         GoToPatrolTarget();
@@ -147,26 +146,26 @@ public class Mob1Behavior : MonoBehaviour
 
     private void GoToPatrolTarget()
     {
-        if (patrolPoints.Length > 0)
+        if (PatrolPoints.Length > 0)
         {
-            SetDestination(patrolPoints[patrolIndex].position);
+            SetDestination(PatrolPoints[patrolIndex].position);
             return;
         }
 
         // No patrol points: wander randomly within radius
         for (int i = 0; i < 10; i++)
         {
-            Vector3 candidate = transform.position + (Vector3)(Random.insideUnitCircle * randomPatrolRadius);
+            Vector3 candidate = transform.position + (Vector3)(Random.insideUnitCircle * RandomPatrolRadius);
             if (SetDestination(candidate)) return;
         }
     }
 
     private void AdvancePatrolPoint()
     {
-        int count = patrolPoints.Length;
+        int count = PatrolPoints.Length;
         if (count <= 1) { patrolIndex = 0; return; }
 
-        if (loopPatrol)
+        if (LoopPatrol)
         {
             patrolIndex = (patrolIndex + 1) % count;
         }
@@ -184,12 +183,12 @@ public class Mob1Behavior : MonoBehaviour
         float bestDist = float.MaxValue;
         NavMeshPath path = new NavMeshPath();
 
-        for (int i = 0; i < patrolPoints.Length; i++)
+        for (int i = 0; i < PatrolPoints.Length; i++)
         {
-            float d = Vector2.Distance(transform.position, patrolPoints[i].position);
+            float d = Vector2.Distance(transform.position, PatrolPoints[i].position);
             if (d >= bestDist) continue;
 
-            if (NavMesh.SamplePosition(patrolPoints[i].position, out NavMeshHit hit, 2f, NavMesh.AllAreas)
+            if (NavMesh.SamplePosition(PatrolPoints[i].position, out NavMeshHit hit, 2f, NavMesh.AllAreas)
                 && agent.CalculatePath(hit.position, path)
                 && path.status == NavMeshPathStatus.PathComplete)
             {
@@ -204,59 +203,59 @@ public class Mob1Behavior : MonoBehaviour
 
     private void EnterAlert()
     {
-        state = State.AlertFreeze;
-        timer = alertFreezeTime;
+        State = States.AlertFreeze;
+        timer = AlertFreezeTime;
         seenTimer = 0f;
         agent.ResetPath();
-        agent.speed = alertSpeed;
-        agent.stoppingDistance = hitDistance; // don't walk into the player
-        lastKnownPlayerPos = player.position;
-        facingDirection = ((Vector2)player.position - (Vector2)transform.position).normalized;
+        agent.speed = AlertSpeed;
+        agent.stoppingDistance = HitDistance; // don't walk into the player
+        lastKnownPlayerPos = Player.position;
+        FacingDirection = ((Vector2)Player.position - (Vector2)transform.position).normalized;
     }
 
     private void UpdateAlert()
     {
-        bool sees = CanSee(visionRadius);
+        bool sees = CanSee(VisionRadius);
 
         if (sees)
         {
-            lastKnownPlayerPos = player.position;
+            lastKnownPlayerPos = Player.position;
             seenTimer += Time.deltaTime;
-            if (seenTimer >= timeSeenToAttack) { EnterAttack(); return; }
+            if (seenTimer >= TimeSeenToAttack) { EnterAttack(); return; }
         }
         else
         {
             seenTimer = Mathf.Max(0f, seenTimer - Time.deltaTime * 0.5f);
         }
 
-        switch (state)
+        switch (State)
         {
-            case State.AlertFreeze:
+            case States.AlertFreeze:
                 timer -= Time.deltaTime;
-                if (timer <= 0f) state = State.AlertChase;
+                if (timer <= 0f) State = States.AlertChase;
                 break;
 
-            case State.AlertChase:
+            case States.AlertChase:
                 if (sees)
                 {
-                    SetDestination(player.position);
+                    SetDestination(Player.position);
                 }
                 else
                 {
                     SetDestination(lastKnownPlayerPos);
-                    state = State.AlertSearch;
+                    State = States.AlertSearch;
                 }
                 break;
 
-            case State.AlertSearch:
-                if (sees) state = State.AlertChase;
-                else if (Arrived()) StartLooking(State.AlertLook, alertSearchTime);
+            case States.AlertSearch:
+                if (sees) State = States.AlertChase;
+                else if (Arrived()) StartLooking(States.AlertLook, AlertSearchTime);
                 break;
 
-            case State.AlertLook:
-                if (sees) { state = State.AlertChase; break; }
+            case States.AlertLook:
+                if (sees) { State = States.AlertChase; break; }
                 timer -= Time.deltaTime;
-                Sweep(alertSearchTime - timer);
+                Sweep(AlertSearchTime - timer);
                 if (timer <= 0f) EnterPatrol(true);
                 break;
         }
@@ -266,65 +265,65 @@ public class Mob1Behavior : MonoBehaviour
 
     private void EnterAttack()
     {
-        state = State.AttackChase;
+        State = States.AttackChase;
         lostTimer = 0f;
-        agent.speed = attackSpeed;
-        agent.stoppingDistance = hitDistance;
+        agent.speed = AttackSpeed;
+        agent.stoppingDistance = HitDistance;
     }
 
     private void UpdateAttackChase()
     {
-        bool sees = CanSee(visionRadius * attackVisionMultiplier);
+        bool sees = CanSee(VisionRadius * AttackVisionMultiplier);
 
         if (sees)
         {
             lostTimer = 0f;
-            lastKnownPlayerPos = player.position;
-            SetDestination(player.position);
+            lastKnownPlayerPos = Player.position;
+            SetDestination(Player.position);
         }
         else
         {
             lostTimer += Time.deltaTime;
             SetDestination(lastKnownPlayerPos);
 
-            if (lostTimer >= lostSightTime)
+            if (lostTimer >= LostSightTime)
             {
-                StartLooking(State.AttackLook, attackLookTime);
+                StartLooking(States.AttackLook, AttackLookTime);
                 return;
             }
         }
 
-        // Distance check instead of collision callbacks (kinematic bodies don't reliably fire them)
-        if (Vector2.Distance(transform.position, player.position) <= hitDistance + 0.05f)
+        // Distance check instead of collision callbacks to prevent weird clipping.
+        if (Vector2.Distance(transform.position, Player.position) <= HitDistance + 0.05f)
             HitPlayer();
     }
 
     private void UpdateAttackLook()
     {
-        if (CanSee(visionRadius * attackVisionMultiplier))
+        if (CanSee(VisionRadius * AttackVisionMultiplier))
         {
             lostTimer = 0f;
-            state = State.AttackChase;
+            State = States.AttackChase;
             return;
         }
 
         timer -= Time.deltaTime;
-        Sweep(attackLookTime - timer);
+        Sweep(AttackLookTime - timer);
         if (timer <= 0f) EnterPatrol(true);
     }
 
     private void HitPlayer()
     {
-        if (playerHealth != null) playerHealth.TakeDamage(contactDamage);
+        if (PlayerHealth != null) PlayerHealth.TakeDamage(ContactDamage);
 
-        Vector2 away = ((Vector2)transform.position - (Vector2)player.position).normalized;
-        if (away == Vector2.zero) away = -facingDirection;
+        Vector2 away = ((Vector2)transform.position - (Vector2)Player.position).normalized;
+        if (away == Vector2.zero) away = -FacingDirection;
 
         // Agent off, physics pushes the mob back
-        state = State.Knockback;
-        timer = knockbackDuration;
+        State = States.Knockback;
+        timer = KnockbackDuration;
         agent.enabled = false;
-        knockbackVelocity = away * knockbackSpeed;
+        knockbackVelocity = away * KnockbackSpeed;
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.linearVelocity = knockbackVelocity;
     }
@@ -334,7 +333,7 @@ public class Mob1Behavior : MonoBehaviour
         timer -= Time.deltaTime;
         if (timer > 0f)
         {
-            rb.linearVelocity = knockbackVelocity; // overwrite any velocity the player added
+            rb.linearVelocity = knockbackVelocity; // overwrites any velocity the player added
             return;
         }
 
@@ -351,27 +350,27 @@ public class Mob1Behavior : MonoBehaviour
 
     // ---------------------------------------------------------------- helpers
 
-    private void StartLooking(State lookState, float duration)
+    private void StartLooking(States lookState, float duration)
     {
-        state = lookState;
+        State = lookState;
         timer = duration;
-        lookBaseAngle = Mathf.Atan2(facingDirection.y, facingDirection.x) * Mathf.Rad2Deg;
+        lookBaseAngle = Mathf.Atan2(FacingDirection.y, FacingDirection.x) * Mathf.Rad2Deg;
         agent.ResetPath();
     }
 
     private void Sweep(float elapsed)
     {
-        float angle = lookBaseAngle + Mathf.Sin(elapsed * lookSweepSpeed) * lookSweepAngle;
+        float angle = lookBaseAngle + Mathf.Sin(elapsed * LookSweepSpeed) * LookSweepAngle;
         float rad = angle * Mathf.Deg2Rad;
-        facingDirection = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
+        FacingDirection = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
     }
 
     private void UpdateFacing()
     {
         if (agent.enabled && agent.velocity.sqrMagnitude > 0.02f)
-            facingDirection = ((Vector2)agent.velocity).normalized;
+            FacingDirection = ((Vector2)agent.velocity).normalized;
 
-        float angle = Mathf.Atan2(facingDirection.y, facingDirection.x) * Mathf.Rad2Deg - 90f;
+        float angle = Mathf.Atan2(FacingDirection.y, FacingDirection.x) * Mathf.Rad2Deg - 90f;
         transform.eulerAngles = new Vector3(rotX, rotY, angle);
     }
 
@@ -389,38 +388,38 @@ public class Mob1Behavior : MonoBehaviour
 
     private bool CanSee(float radius)
     {
-        if (player == null) return false;
+        if (Player == null) return false;
 
-        Vector2 toPlayer = (Vector2)player.position - (Vector2)transform.position;
+        Vector2 toPlayer = (Vector2)Player.position - (Vector2)transform.position;
         float dist = toPlayer.magnitude;
         if (dist > radius || dist < 0.0001f) return false;
 
         Vector2 dir = toPlayer / dist;
-        if (Vector2.Angle(facingDirection, dir) > visionAngle * 0.5f) return false;
+        if (Vector2.Angle(FacingDirection, dir) > VisionAngle * 0.5f) return false;
 
-        return !Physics2D.Raycast(transform.position, dir, dist, wallsLayer);
+        return !Physics2D.Raycast(transform.position, dir, dist, WallsLayer);
     }
 
     private void OnDrawGizmosSelected()
     {
-        bool attacking = state == State.AttackChase || state == State.AttackLook || state == State.Knockback;
-        float radius = attacking ? visionRadius * attackVisionMultiplier : visionRadius;
+        bool attacking = State == States.AttackChase || State == States.AttackLook || State == States.Knockback;
+        float radius = attacking ? VisionRadius * AttackVisionMultiplier : VisionRadius;
         Vector3 origin = transform.position;
 
         Gizmos.color = attacking ? Color.red : Color.yellow;
         Gizmos.DrawWireSphere(origin, radius);
 
-        float facing = Mathf.Atan2(facingDirection.y, facingDirection.x) * Mathf.Rad2Deg;
+        float facing = Mathf.Atan2(FacingDirection.y, FacingDirection.x) * Mathf.Rad2Deg;
         for (int sign = -1; sign <= 1; sign += 2)
         {
-            float rad = (facing + sign * visionAngle * 0.5f) * Mathf.Deg2Rad;
+            float rad = (facing + sign * VisionAngle * 0.5f) * Mathf.Deg2Rad;
             Gizmos.DrawLine(origin, origin + new Vector3(Mathf.Cos(rad), Mathf.Sin(rad)) * radius);
         }
 
-        if (patrolPoints == null || patrolPoints.Length == 0)
+        if (PatrolPoints == null || PatrolPoints.Length == 0)
         {
             Gizmos.color = Color.cyan;
-            Gizmos.DrawWireSphere(origin, randomPatrolRadius);
+            Gizmos.DrawWireSphere(origin, RandomPatrolRadius);
         }
     }
 }

@@ -744,6 +744,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   maxHealth: 240
+  bulletTag: PlayerBullet
+  bulletDamage: 1
   barImage: {fileID: 0}
 --- !u!114 &6844114873465578918
 MonoBehaviour:
@@ -820,7 +822,17 @@ MonoBehaviour:
   enemySets:
   - enemies:
     - {fileID: 917590147133320819, guid: c32f482f987f94044869ae708640f2b3, type: 3}
-    - {fileID: 917590147133320819, guid: c32f482f987f94044869ae708640f2b3, type: 3}
+  - enemies:
+    - {fileID: 3284355028096215149, guid: f44ce94461b188642a136700df233826, type: 3}
+    - {fileID: 3284355028096215149, guid: f44ce94461b188642a136700df233826, type: 3}
+    - {fileID: 3284355028096215149, guid: f44ce94461b188642a136700df233826, type: 3}
+    - {fileID: 3284355028096215149, guid: f44ce94461b188642a136700df233826, type: 3}
+  - enemies:
+    - {fileID: 3990725706643474769, guid: 0295c29091cd1ec4cadd8607a5221b86, type: 3}
+    - {fileID: 3990725706643474769, guid: 0295c29091cd1ec4cadd8607a5221b86, type: 3}
+  - enemies:
+    - {fileID: 3927733340149128578, guid: 00e38ebb6857a9046accd0bda5b1d5ec, type: 3}
+    - {fileID: 3927733340149128578, guid: 00e38ebb6857a9046accd0bda5b1d5ec, type: 3}
   spawnPoints:
   - {fileID: 0}
   - {fileID: 0}

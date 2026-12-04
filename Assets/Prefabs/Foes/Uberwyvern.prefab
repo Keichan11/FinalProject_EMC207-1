@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 1358845071760450971}
   - component: {fileID: 7368786666896011647}
   - component: {fileID: -8467077261506530481}
+  - component: {fileID: 6033009346267728081}
   m_Layer: 0
   m_Name: Uberwyvern
   m_TagString: Untagged
@@ -109,7 +110,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.0120126605}
+  m_Offset: {x: 0.005560875, y: -0.01201272}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -119,7 +120,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 2.061912}
+  m_Size: {x: 1.6003346, y: 2.061912}
   m_EdgeRadius: 0
 --- !u!50 &5917655630266338593
 Rigidbody2D:
@@ -204,8 +205,8 @@ MonoBehaviour:
   wallsLayer:
     serializedVersion: 2
     m_Bits: 8
-  visionRadius: 3
-  visionAngle: 54
+  visionRadius: 4.4
+  visionAngle: 360
   facingDirection: {x: 0.99826753, y: 0.05883855}
   turnSpeed: 180
   attackRadius: 5
@@ -239,9 +240,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9de858ecae26fe4980f8fa0e9bc182a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 70
+  maxHealth: 50
   explosionPrefab: {fileID: 8695525317404993813, guid: 0b7563c072929994c8fbba232b669dfe, type: 3}
   explosionScale: 0.6
+--- !u!114 &6033009346267728081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 917590147133320819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7254f81d903b1774e921307d4c47b41d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  healthOrbPrefab: {fileID: 3927733340149128578, guid: 00e38ebb6857a9046accd0bda5b1d5ec, type: 3}
+  dropChanceDenominator: 1
 --- !u!1 &3181288959891182214
 GameObject:
   m_ObjectHideFlags: 0

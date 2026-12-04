@@ -21,20 +21,16 @@ public class BossBehavior : MonoBehaviour
     [SerializeField] private State state = State.Idle;
     [Tooltip("ON: starts fighting immediately. OFF: waits until Wake() is called.")]
     [SerializeField] private bool startActive = true;
-    [Tooltip("For testing: set to MultiCharge, Summon or BulletRain to always start with that attack. Leave on Patrol for the normal random choice.")]
     [SerializeField] private State forceAttack = State.Patrol;
-    [Tooltip("Enemies the boss has summoned that are still alive (filled automatically).")]
     [SerializeField] private List<GameObject> activeSummons = new List<GameObject>();
 
     [Header("Target & Damage")]
     [SerializeField] private Transform player;
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private int chargeDamage = 25;
-    [Tooltip("Backup distance check for hitting the player. The boss now collides with the player, so keep this a bit ABOVE the sum of both collider radii.")]
     [SerializeField] private float hitDistance = 2f;
-    [Tooltip("Damage the boss takes when a charge ends at a wall without having hit the player.")]
-    [SerializeField] private int wallHitDamage = 10;
-    [Tooltip("Damage the boss takes when it explodes (end of Multi Charge) without having hit the player.")]
+    [SerializeField] private int wallHitDamage = 10; // if boss charges into the wall without hitting player it takes damage
+
     [SerializeField] private int explosionMissDamage = 10;
     [SerializeField] private LayerMask wallsLayer;
     [SerializeField] private LayerMask playerLayer;
@@ -44,19 +40,16 @@ public class BossBehavior : MonoBehaviour
     [SerializeField] private GameObject explosionPrefab;
 
     [Header("Boosters & Muzzles")]
-    [Tooltip("Booster objects in the boss's own local directions, in this order: Up, Right, Down, Left.")]
+    [Tooltip("Booster objects order: Up, Right, Down, Left.")]
     [SerializeField] private GameObject[] boosters = new GameObject[4];
-    [Tooltip("The active booster is scaled by this much during charges, then returns to normal.")]
     [SerializeField] private float boosterChargeScale = 1.5f;
-    [Tooltip("Every muzzle fires along its own up direction.")]
     [SerializeField] private Transform[] muzzles;
     [SerializeField] private LaserBullet bulletPrefab;
     [SerializeField] private float bulletSpeed = 8f;
-    [Tooltip("Degrees per second when turning to a new cardinal direction.")]
+
     [SerializeField] private float turnSpeed = 120f;
 
     [Header("Patrol")]
-    [Tooltip("Place these in a rectangle so every leg is a straight cardinal line.")]
     [SerializeField] private Transform[] patrolPoints;
     [SerializeField] private float patrolSpeed = 4f;
     [SerializeField] private float minTimeBetweenAttacks = 4f;
@@ -67,50 +60,37 @@ public class BossBehavior : MonoBehaviour
     [SerializeField] private float desperateHealth = 0.2f;
     [SerializeField] private int desperateBurstSize = 3;
     [SerializeField] private float desperateShotDelay = 0.15f;
-    [Tooltip("Seconds between the end of one burst and the start of the next.")]
     [SerializeField] private float desperateBurstInterval = 2.5f;
 
     [Header("Charges (shared)")]
     [SerializeField] private float chargeStartSpeed = 2f;
     [SerializeField] private float chargeMaxSpeed = 20f;
-    [Tooltip("Seconds to go from start speed to max speed (ease-in).")]
     [SerializeField] private float chargeAccelTime = 0.7f;
-    [Tooltip("Safety: a charge that hasn't hit a wall after this long just ends.")]
     [SerializeField] private float maxChargeTime = 4f;
-    [Tooltip("If the boss is blocked by something that isn't a wall (like the player pinned against one) for this long, the charge ends.")]
+
     [SerializeField] private float stallTime = 0.15f;
 
     [Header("Attack 1: Multi Charge")]
     [SerializeField] private float castPause = 0.5f;
-    [Tooltip("Each lane box is this many times the boss's size.")]
     [SerializeField] private float castBoxScale = 2f;
-    [Tooltip("How far each lane box reaches.")]
     [SerializeField] private float castRange = 20f;
-    [Tooltip("Two lanes within this distance of each other count as hitting at the same time.")]
     [SerializeField] private float castTieTolerance = 0.5f;
-    [Tooltip("Pause (with the booster flaring toward the player) before charges 2 and 3.")]
     [SerializeField] private float aimTime = 0.6f;
-    [Tooltip("ON: charges 2 and 3 snap to up/down/left/right. OFF: they aim straight at the player.")]
     [SerializeField] private bool cardinalAimedCharges = true;
     [SerializeField] private float postExplosionDelay = 2f;
 
     [Header("Attack 2: Summon")]
-    [Tooltip("Each element is one fixed set of enemies. One set is picked each time.")]
     [SerializeField] private EnemySet[] enemySets;
     [SerializeField] private Transform[] spawnPoints;
     [SerializeField] private float spawnInterval = 0.6f;
-    [Tooltip("Spawned alongside each enemy. The boss destroys it after Spawn Effect Lifetime.")]
     [SerializeField] private GameObject spawnEffectPrefab;
     [SerializeField] private float spawnEffectLifetime = 0.5f;
-    [Tooltip("The boss spins 360 degrees once while summoning. The spin lasts at least this long, and until the last enemy is out.")]
     [SerializeField] private float summonSpinTime = 1.5f;
 
     [Header("Attack 3: Bullet Rain")]
-    [Tooltip("Exactly two waypoints, one on each side of the arena, at the same height.")]
     [SerializeField] private Transform[] rainPoints;
     [SerializeField] private float repositionSpeed = 7f;
     [SerializeField] private float rainDuration = 4f;
-    [Tooltip("The boss sweeps this many degrees to each side of straight ahead.")]
     [SerializeField] private float rainSweepAngle = 20f;
     [SerializeField] private float rainFireInterval = 0.15f;
     [SerializeField] private float rainChargePause = 0.5f;
@@ -131,18 +111,18 @@ public class BossBehavior : MonoBehaviour
 
     private float bossRadius;
     private bool woken;
-    private Vector2 moveDir;           // cardinal direction of the current kinematic move (zero when still)
-    private float facingZ;             // current boss rotation in degrees
-    private float defaultFacingZ;      // the boss's rotation at scene start (a multiple of 90)
+    private Vector2 moveDir;
+    private float facingZ;
+    private float defaultFacingZ;
     private int patrolIndex;
 
     // Booster tracking
     private Vector3[] boosterBaseScales;
-    private bool boostersEnlarged;     // true during charges
+    private bool boostersEnlarged;     // true during charges only
 
     // Charge tracking
-    private bool charging;             // Dynamic charge in progress (wall detection active)
-    private bool dealingDamage;        // any charge in progress (touching the player hurts them)
+    private bool charging;
+    private bool dealingDamage;
     private bool wallHit;
     private bool hitPlayerThisCharge;
     private Vector2 chargeDir;
@@ -160,7 +140,7 @@ public class BossBehavior : MonoBehaviour
         bossCollider = GetComponent<CircleCollider2D>();
         health = GetComponent<BossHealth>();
 
-        rb.bodyType = RigidbodyType2D.Kinematic; // Must only become Dynamic during a CHARGE ATTACK
+        rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
         rb.mass = 1000f;                         // Big Mass so while Dynamic, nothing can push it
         rb.linearDamping = 0f;
@@ -244,7 +224,7 @@ public class BossBehavior : MonoBehaviour
             yield return fixedWait;
         }
 
-        State previous = State.Patrol; // "no attack yet"
+        State previous = State.Patrol;
 
         while (true)
         {
@@ -414,7 +394,7 @@ public class BossBehavior : MonoBehaviour
         yield return new WaitForSeconds(postExplosionDelay);
     }
 
-    // Four lane boxes (up, right, down, left). The lane that reaches the player first wins.
+    // Four lane BoxCasts (up, right, down, left). The lane that reaches the player first wins.
     private Vector2 ChooseCastDirection()
     {
         float side = bossRadius * 2f * castBoxScale;
@@ -452,7 +432,6 @@ public class BossBehavior : MonoBehaviour
     {
         Vector2 dir = DirectionToPlayer();
 
-        // Booster flares toward the player until the moment of launch (normal size)
         for (float t = 0f; t < aimTime; t += Time.deltaTime)
         {
             dir = DirectionToPlayer();
@@ -469,7 +448,6 @@ public class BossBehavior : MonoBehaviour
         return cardinalAimedCharges ? Cardinal(delta) : delta.normalized;
     }
 
-    // The charge itself: Dynamic body, accelerating velocity, physics stops it at the wall.
     private IEnumerator ChargeRoutine(Vector2 dir)
     {
         chargeDir = dir;
@@ -477,7 +455,7 @@ public class BossBehavior : MonoBehaviour
         wallHit = false;
         charging = true;
         dealingDamage = true;
-        boostersEnlarged = true;   // the active booster grows for the duration of the charge
+        boostersEnlarged = true;
         SetBoosters(dir);
 
         rb.bodyType = RigidbodyType2D.Dynamic;
@@ -489,7 +467,7 @@ public class BossBehavior : MonoBehaviour
 
         while (!wallHit && t < maxChargeTime)
         {
-            // Blocked by something that isn't a wall (e.g. the player pinned against one) Then the charge is over.
+            // Blocked by something that isn't a wall. Then the charge is over.
             if (t > 0f)
             {
                 float moved = Vector2.Dot(rb.position - lastPos, dir);
@@ -561,7 +539,6 @@ public class BossBehavior : MonoBehaviour
         playerHealth.TakeDamage(chargeDamage);
     }
 
-    // Called by Unity when the boss touches something
     private void OnCollisionEnter2D(Collision2D collision) => HandleContact(collision);
 
     private void OnCollisionStay2D(Collision2D collision) => HandleContact(collision);
@@ -618,7 +595,6 @@ public class BossBehavior : MonoBehaviour
             t += Time.fixedDeltaTime;
             rb.rotation = startZ + 360f * Mathf.Clamp01(t / spinTime);
 
-            // One enemy every spawnInterval, the first one right away
             while (spawned < count && t >= spawned * spawnInterval)
             {
                 SpawnEnemy(set.enemies[spawned], spawned);
@@ -652,7 +628,6 @@ public class BossBehavior : MonoBehaviour
 
     private IEnumerator BulletRainRoutine()
     {
-        // 1) Go to one of the two side waypoints
         int pick = Random.Range(0, 2);
         Vector2 spot = rainPoints[pick].position;
         Vector2 other = rainPoints[1 - pick].position;
@@ -664,12 +639,11 @@ public class BossBehavior : MonoBehaviour
         }
         StopMoving();
 
-        // 2) Turn to face the other waypoint
         Vector2 toOther = other - spot;
         while (!TurnToward(toOther))
             yield return fixedWait;
 
-        // 3) All boosters on, all muzzles firing, sweeping a small arc: center, one side, center, other side
+        // All boosters on, all muzzles firing, sweeping a small arc: center, one side, center, other side
         SetAllBoosters(true);
         float t = 0f;
         float fireTimer = 0f;
@@ -688,13 +662,13 @@ public class BossBehavior : MonoBehaviour
         }
         rb.rotation = facingZ;
 
-        // 4) Only the exhaust booster stays lit, then charge across the arena
+        // Only the exhaust booster stays lit, then charge across the arena
         Vector2 dir = Cardinal(toOther);
         SetBoosters(dir);
         yield return new WaitForSeconds(rainChargePause);
         yield return StartCoroutine(ChargeRoutine(dir));
 
-        // 5) Explosion at the wall, whether or not the charge hit the player
+        // Explosion at the wall, whether or not the charge hit the player
         Explode();
     }
 

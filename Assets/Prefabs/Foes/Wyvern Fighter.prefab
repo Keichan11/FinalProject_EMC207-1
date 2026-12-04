@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7068502021760363449}
   - component: {fileID: 1884715388006716275}
   - component: {fileID: -3784538332050526065}
+  - component: {fileID: -8777141863089549696}
   m_Layer: 0
   m_Name: Wyvern Fighter
   m_TagString: Untagged
@@ -200,9 +201,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9de858ecae26fe4980f8fa0e9bc182a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 10
-  explosionPrefab: {fileID: 8695525317404993813, guid: 0b7563c072929994c8fbba232b669dfe, type: 3}
-  explosionScale: 0.6
+  maxHealth: 14
+  explosionPrefab: {fileID: 8695525317404993813, guid: e178a54ce579ee44bb7cda16a51ac6b0, type: 3}
+  explosionScale: 0.2
+--- !u!114 &-8777141863089549696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3404151316833332967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7254f81d903b1774e921307d4c47b41d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  healthOrbPrefab: {fileID: 3927733340149128578, guid: 00e38ebb6857a9046accd0bda5b1d5ec, type: 3}
+  dropChanceDenominator: 10
 --- !u!1 &4324149389733060298
 GameObject:
   m_ObjectHideFlags: 0

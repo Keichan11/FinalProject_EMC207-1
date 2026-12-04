@@ -168,6 +168,7 @@ GameObject:
   - component: {fileID: 9058996659968369665}
   - component: {fileID: 8806313610657655153}
   - component: {fileID: 3862001075405823124}
+  - component: {fileID: 7412585115328299286}
   m_Layer: 0
   m_Name: Wyvern Captain
   m_TagString: Untagged
@@ -354,5 +355,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 30
-  explosionPrefab: {fileID: 8695525317404993813, guid: 0b7563c072929994c8fbba232b669dfe, type: 3}
-  explosionScale: 0.6
+  explosionPrefab: {fileID: 8695525317404993813, guid: e178a54ce579ee44bb7cda16a51ac6b0, type: 3}
+  explosionScale: 0.2
+--- !u!114 &7412585115328299286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6479803445042895244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7254f81d903b1774e921307d4c47b41d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  healthOrbPrefab: {fileID: 3927733340149128578, guid: 00e38ebb6857a9046accd0bda5b1d5ec, type: 3}
+  dropChanceDenominator: 7

@@ -7,7 +7,7 @@ public class EnemyHealth : MonoBehaviour
 
     [Header("Death Explosion")]
     [SerializeField] private GameObject explosionPrefab;
-    [SerializeField] private float explosionScale = 0.6f; // small explosion by default
+    [SerializeField] private float explosionScale = 0.6f; // small explosion needed
 
     private int currentHealth;
     private bool isDead;

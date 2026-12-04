@@ -54,7 +54,6 @@ public class PlayerBehaviour : MonoBehaviour //, IPlayerDamageable
         IgnoreLayer();
         InitializeCollectibles();
         UpdateCollectiblesUI();
-
     }
 
     private void InitializeCollectibles()
@@ -113,6 +112,7 @@ public class PlayerBehaviour : MonoBehaviour //, IPlayerDamageable
         HandlePlayerInput();
         HandlePlayerShooting();
         UpdateFacingDirection();
+        HandleWinLose();
     }
 
     private void FixedUpdate()
@@ -273,5 +273,9 @@ public class PlayerBehaviour : MonoBehaviour //, IPlayerDamageable
         }
 
         Physics2D.IgnoreLayerCollision(playerLayer, bulletLayer, true);
+    }
+
+    private void HandleWinLose()
+    {
     }
 }

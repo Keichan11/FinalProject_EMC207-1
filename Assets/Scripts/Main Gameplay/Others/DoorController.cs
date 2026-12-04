@@ -6,14 +6,13 @@ public class DoorController : MonoBehaviour
     [SerializeField] private GameObject FinishTriggerObject;
     private Animator doorAnimator;
     private string isDoorOpenParam = "isDoorOpen";
-    
 
     private bool isOpened;
 
     private void Awake()
-    { 
+    {
         doorAnimator = GetComponent<Animator>();
-        
+
         if (FinishTriggerObject != null)
         {
             FinishTriggerObject.SetActive(false);

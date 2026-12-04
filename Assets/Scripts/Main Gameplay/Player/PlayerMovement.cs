@@ -8,7 +8,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement Settings")]
     [SerializeField] private float moveSpeed = 2f;
-    [SerializeField] private float sprintMultiplier = 2f;
+    //[SerializeField] private float sprintMultiplier = 2f;
 
     [Header("Rotation Settings")]
     [SerializeField] private float rotationSpeed = 12f;

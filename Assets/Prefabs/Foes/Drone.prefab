@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 2086053206978080985}
   - component: {fileID: -3224191269984842543}
   - component: {fileID: -3799564432545886551}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Drone
   m_TagString: Untagged
   m_Icon: {fileID: 0}

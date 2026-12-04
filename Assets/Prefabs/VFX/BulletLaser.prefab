@@ -5101,8 +5101,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b58a348facac89c46b93b4efbf67a3a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  damage: 2
-  lifetime: 5
+  damage: 1
+  lifetime: 2
   wallsLayer:
     serializedVersion: 2
     m_Bits: 8

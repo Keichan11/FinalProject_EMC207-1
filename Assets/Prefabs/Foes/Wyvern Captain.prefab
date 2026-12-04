@@ -169,7 +169,7 @@ GameObject:
   - component: {fileID: 8806313610657655153}
   - component: {fileID: 3862001075405823124}
   - component: {fileID: 7412585115328299286}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Wyvern Captain
   m_TagString: Untagged
   m_Icon: {fileID: 0}

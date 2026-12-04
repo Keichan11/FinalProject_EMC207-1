@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerBulletBehaviour : MonoBehaviour
 {
-    [SerializeField] private float lifeTime = 0.5f; // seconds before bullet self-destructs
+    private float lifeTime = 0.6f; // seconds before bullet self-destructs
     private int damage = 2;
 
     private void Start()

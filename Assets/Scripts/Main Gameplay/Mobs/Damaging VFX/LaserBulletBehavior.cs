@@ -3,8 +3,8 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class LaserBullet : MonoBehaviour
 {
-    [SerializeField] private int damage = 10;
-    [SerializeField] private float lifetime = 5f;
+    private int damage = 1;
+    private float lifetime = 1f;
     [Tooltip("Bullet is destroyed when it touches anything on this layer.")]
     [SerializeField] private LayerMask wallsLayer;
 

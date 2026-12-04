@@ -47,7 +47,7 @@ GameObject:
   - component: {fileID: 7368786666896011647}
   - component: {fileID: -8467077261506530481}
   - component: {fileID: 6033009346267728081}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Uberwyvern
   m_TagString: Untagged
   m_Icon: {fileID: 0}

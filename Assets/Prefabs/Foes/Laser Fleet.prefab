@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 7712645085539373049}
   - component: {fileID: -7157817810662877397}
   - component: {fileID: 5892961356797267290}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Laser Fleet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
